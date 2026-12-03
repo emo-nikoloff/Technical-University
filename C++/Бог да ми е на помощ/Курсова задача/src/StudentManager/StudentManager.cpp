@@ -58,12 +58,7 @@ void StudentManager::loadFromFile()
             throw runtime_error("Invalid student data in file.");
         }
 
-        StudentGrades student;
-
-        student.setName(studentName);
-        student.setFaculty(studentFaculty);
-        student.setFacultyNumber(studentFacultyNumber);
-        student.setGroupNumber(stoi(studentGroupNumberText));
+        int groupNumber = stoi(studentGroupNumberText);
 
         array<int, StudentGrades::SUBJECTS_COUNT> firstSemesterGrades{};
         array<int, StudentGrades::SUBJECTS_COUNT> secondSemesterGrades{};
@@ -98,8 +93,13 @@ void StudentManager::loadFromFile()
             secondSemesterGrades[i] = stoi(gradeText);
         }
 
-        student.setFirstSemesterGrades(firstSemesterGrades);
-        student.setSecondSemesterGrades(secondSemesterGrades);
+        StudentGrades student(
+            studentName,
+            studentFaculty,
+            studentFacultyNumber,
+            groupNumber,
+            firstSemesterGrades,
+            secondSemesterGrades);
 
         students.push_back(student);
     }

@@ -13,11 +13,20 @@ public:
     static constexpr int SUBJECTS_COUNT = 5;
 
 private:
-    array<int, SUBJECTS_COUNT> firstSemesterGrades{};
-    array<int, SUBJECTS_COUNT> secondSemesterGrades{};
+    array<int, SUBJECTS_COUNT> firstSemesterGrades;
+    array<int, SUBJECTS_COUNT> secondSemesterGrades;
+
+    static array<int, SUBJECTS_COUNT> readGrades();
 
 public:
-    StudentGrades() = default;
+    StudentGrades();
+    StudentGrades(
+        const string &name,
+        const string &faculty,
+        const string &facultyNumber,
+        int groupNumber,
+        const array<int, SUBJECTS_COUNT> &firstSemesterGrades,
+        const array<int, SUBJECTS_COUNT> &secondSemesterGrades);
 
     const array<int, SUBJECTS_COUNT> &getFirstSemesterGrades() const;
     void setFirstSemesterGrades(const array<int, SUBJECTS_COUNT> &grades);

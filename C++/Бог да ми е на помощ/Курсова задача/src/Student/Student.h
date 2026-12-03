@@ -1,5 +1,6 @@
 #pragma once
 
+#include <iostream>
 #include <string>
 
 using namespace std;
@@ -7,13 +8,18 @@ using namespace std;
 class Student
 {
 private:
-    string name = "";
-    string faculty = "";
-    string facultyNumber = "";
-    int groupNumber = 0;
+    string name;
+    string faculty;
+    string facultyNumber;
+    int groupNumber;
+
+protected:
+    static int readInt();
+    static string readText();
 
 public:
-    Student() = default;
+    Student();
+    Student(const string &name, const string &faculty, const string &facultyNumber, int groupNumber);
 
     string getName() const;
     void setName(const string &name);
@@ -26,4 +32,6 @@ public:
 
     int getGroupNumber() const;
     void setGroupNumber(int groupNumber);
+
+    friend ostream &operator<<(ostream &out, const Student &student);
 };

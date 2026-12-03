@@ -2,7 +2,6 @@
 
 #include <iostream>
 #include <string>
-#include <array>
 #include <sstream>
 #include <stdexcept>
 #include <exception>
@@ -31,88 +30,6 @@ int readInt()
 
         cout << "Invalid input. Enter an integer: ";
     }
-}
-
-string readText()
-{
-    string value;
-
-    while (true)
-    {
-        getline(cin, value);
-
-        if (!value.empty() && value.find('|') == string::npos)
-        {
-            return value;
-        }
-
-        cout << "Input cannot be empty or contain '|'. Try again: ";
-    }
-}
-
-array<int, StudentGrades::SUBJECTS_COUNT> readGrades()
-{
-    array<int, StudentGrades::SUBJECTS_COUNT> grades{};
-
-    for (int i = 0; i < StudentGrades::SUBJECTS_COUNT; i++)
-    {
-        while (true)
-        {
-            cout << "Subject " << i + 1 << ": ";
-            int grade = readInt();
-
-            if (grade >= 2 && grade <= 6)
-            {
-                grades[i] = grade;
-                break;
-            }
-
-            cout << "Grade must be between 2 and 6.\n";
-        }
-    }
-
-    return grades;
-}
-
-StudentGrades readStudent()
-{
-    StudentGrades student;
-
-    cout << "\n--- Enter student information ---\n";
-
-    cout << "Name: ";
-    student.setName(readText());
-
-    cout << "Faculty: ";
-    student.setFaculty(readText());
-
-    cout << "Faculty number: ";
-    student.setFacultyNumber(readText());
-
-    int groupNumber = 0;
-    while (groupNumber <= 0)
-    {
-        cout << "Group number: ";
-        groupNumber = readInt();
-
-        if (groupNumber <= 0)
-        {
-            cout << "Group number must be positive.\n";
-        }
-    }
-
-    student.setGroupNumber(groupNumber);
-
-    cout << "\nEnter grades for the first semester:\n";
-    auto firstGrades = readGrades();
-
-    cout << "\nEnter grades for the second semester:\n";
-    auto secondGrades = readGrades();
-
-    student.setFirstSemesterGrades(firstGrades);
-    student.setSecondSemesterGrades(secondGrades);
-
-    return student;
 }
 
 void printMenu()
@@ -156,7 +73,7 @@ int main()
             {
             case 1:
             {
-                StudentGrades student = readStudent();
+                StudentGrades student;
 
                 manager.addStudent(student);
                 manager.saveToFile();
